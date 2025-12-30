@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Stock Price Predictor</title>
+    <link rel="stylesheet" href="/static/style.css">
+
+    <!-- Live particle.js background -->
+    <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #000;
+            color: #ffffff;
+        }
+
+        #particles-js {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            top: 0;
+            left: 0;
+        }
+
+        .container {
+            position: relative;
+            z-index: 1;
+            padding: 30px;
+            max-width: 800px;
+            margin: 60px auto;
+            background-color: rgba(0, 0, 0, 0.75);
+            border-radius: 15px;
+            box-shadow: 0 0 20px rgba(255, 0, 0, 0.3);
+        }
+
+        h1.title {
+            color: #f63434;
+            text-align: center;
+        }
+
+        input, button {
+            padding: 10px;
+            font-size: 1em;
+            border-radius: 5px;
+            border: none;
+            margin-top: 10px;
+        }
+
+        button {
+            background-color: #f63434;
+            color: white;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #d92424;
+        }
+
+        label {
+            font-size: 1.1em;
+        }
+
+        ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        ul li {
+            margin: 5px 0;
+            font-size: 1.05em;
+        }
+
+        ul li strong {
+            color: #f63434;
+        }
+
+        .result-text {
+            font-size: 1.3em;
+            color: #f0f0f0;
+        }
+    </style>
+</head>
+<body>
+    <!-- Live background -->
+    <div id="particles-js"></div>
+
+    <div class="container">
+        <h1 class="title">Stock Price Predictor</h1>
+        
+        <form method="POST">
+            <label for="ticker">Stock Ticker:</label>
+            <input type="text" id="ticker" name="ticker" placeholder="Enter" required>
+            <button type="submit">Predict</button>
+        </form>
+
+        {% if not price %}
+        <!-- 🔥 Popular Profitable Stocks -->
+        <div style="margin-top: 40px; padding: 15px; border: 2px solid #f63434; background-color: #111; border-radius: 10px;">
+            <h2 style="color: #f63434; text-align: center;">🔥 Popular Profitable Stocks</h2>
+            <ul style="text-align: center;">
+                <li><strong>AAPL</strong> – Apple Inc.</li>
+                <li><strong>MSFT</strong> – Microsoft Corporation</li>
+                <li><strong>AMZN</strong> – Amazon.com Inc.</li>
+                <li><strong>NVDA</strong> – NVIDIA Corporation</li>
+                <li><strong>GOOGL</strong> – Alphabet Inc.</li>
+                <li><strong>TSLA</strong> – Tesla Inc.</li>
+            </ul>
+            <p style="color: #aaa; text-align: center; font-size: 0.9em;">Click above ticker symbols to try them!</p>
+        </div>
+        {% endif %}
+
+        {% if price %}
+            <p class="result-text">📌 Predicted Price: ${{ price }}</p>
+            <img src="/static/chart.png" alt="Prediction Chart" width="600">
+
+            <!-- 🧠 AI Insight -->
+            <div style="margin-top: 20px; padding: 10px; border: 1px solid #ccc; background: #000000;">
+                <h3 style="color:#f63434;">🧠 AI Insight:</h3>
+                <pre style="white-space: pre-wrap; font-family: inherit; color: #ddd;">{{ ai_analysis }}</pre>
+            </div>
+        {% endif %}
+    </div>
+
+    <!-- Clickable Tickers Script -->
+    <script>
+        document.querySelectorAll("ul li strong").forEach(el => {
+            el.style.cursor = "pointer";
+            el.addEventListener("click", () => {
+                document.getElementById("ticker").value = el.textContent;
+            });
+        });
+    </script>
+
+    <!-- Initialize particles.js -->
+    <script>
+        particlesJS("particles-js", {
+            "particles": {
+                "number": { "value": 80 },
+                "color": { "value": "#f63434" },
+                "shape": { "type": "circle" },
+                "opacity": { "value": 0.5 },
+                "size": { "value": 3 },
+                "line_linked": {
+                    "enable": true,
+                    "distance": 150,
+                    "color": "#f63434",
+                    "opacity": 0.4,
+                    "width": 1
+                },
+                "move": {
+                    "enable": true,
+                    "speed": 2
+                }
+            },
+            "interactivity": {
+                "detect_on": "canvas",
+                "events": {
+                    "onhover": { "enable": true, "mode": "repulse" }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
